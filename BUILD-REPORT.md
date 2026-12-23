@@ -42,3 +42,6 @@ reserve name "OCHAGWU Invoice" in Partner Center; if the assigned identity
 name differs from OCHAGWU.OCHAGWUInvoice, edit windows/build-msix.py and
 rebuild (1 command). Do NOT declare IAP (Premium is concept-only in v1.0).
 Play: needs AAB + Isaac upload keystore later; no-permissions utility.
+
+## GitHub
+https://github.com/OCHAGWU-001/ochagwu-invoice (public, main, pushed 23 Dec 2026)
