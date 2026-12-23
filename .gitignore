@@ -1,0 +1,12 @@
+node_modules/
+windows/node_modules
+windows/dist/
+windows/bin/
+android/obj/
+android/gen/
+*.keystore
+*.idsig
+builds/*.exe
+builds/*.msix
+builds/*.apk
+android/builds/
