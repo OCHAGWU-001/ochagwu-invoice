@@ -10,8 +10,8 @@
     ['AED','د.إ','UAE Dirham'],['CHF','CHF','Swiss Franc'],['XOF','CFA','West African CFA'],
     ['EGP','E£','Egyptian Pound'],['MAD','MAD','Moroccan Dirham'],['BRL','R$','Brazilian Real']
   ].map(function(c){return {code:c[0],symbol:c[1],name:c[2]};});
-  function currency(code){ for(var i=0;i<CURRENCIES.length;i++) if(CURRENCIES[i].code===code) return CURRENCIES[i]; return CURRENCIES[1]; }
-  function round2(n){ return Math.round((Number(n)||0)*100)/100; }
+  function currency(code){ code=String(code||'').toUpperCase(); for(var i=0;i<CURRENCIES.length;i++) if(CURRENCIES[i].code===code) return CURRENCIES[i]; return CURRENCIES[1]; }
+  function round2(n){ n=Number(n); return isFinite(n)?Math.round(n*100)/100:0; } /* Infinity/NaN money must never reach a total or PDF */
   function fmtMoney(amount, code){
     var c=currency(code), v=round2(amount), neg=v<0; v=Math.abs(v);
     var parts=v.toFixed(2).split('.');
@@ -23,7 +23,8 @@
   function computeTotals(doc){
     doc=doc||{}; var items=Array.isArray(doc.items)?doc.items:[];
     var subtotal=0, lines=items.map(function(it){
-      var qty=Math.max(0,Number(it.qty)||0), price=Math.max(0,Number(it.price)||0);
+      it=it||{}; var q=Number(it.qty), pr=Number(it.price);
+      var qty=isFinite(q)?Math.max(0,q):0, price=isFinite(pr)?Math.max(0,pr):0;
       var total=round2(qty*price); subtotal+=total;
       return {name:String(it.name||''),qty:qty,price:price,total:total};
     });

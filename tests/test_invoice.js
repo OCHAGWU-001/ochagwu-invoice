@@ -47,4 +47,9 @@ eq(S.isChristmasSeason(new Date(2026,11,1)),true,'Dec1 on');
 eq(S.isChristmasSeason(new Date(2026,11,27)),true,'Dec27 on');
 eq(S.isChristmasSeason(new Date(2026,11,28)),false,'Dec28 off');
 eq(S.isChristmasSeason(new Date(2026,10,30)),false,'Nov off');
+// Edge cases (25 Dec 2026): non-finite money, null item, lower-case currency.
+eq(C.fmtMoney(Infinity,'NGN'),'₦0.00','Infinity money formats as zero');
+eq(C.fmtMoney(NaN,'usd'),'$0.00','NaN money + lower-case currency code');
+eq(C.fmtMoney(99,'ngn'),'₦99.00','lower-case NGN recognised');
+eq(C.computeTotals({items:[null,{name:'A',qty:Infinity,price:100},{name:'B',qty:1,price:Infinity}]}).total,0,'non-finite qty/price and null item safe');
 console.log(n+' tests, '+f+' failures'); process.exit(f?1:0);
