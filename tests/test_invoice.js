@@ -52,4 +52,9 @@ eq(C.fmtMoney(Infinity,'NGN'),'₦0.00','Infinity money formats as zero');
 eq(C.fmtMoney(NaN,'usd'),'$0.00','NaN money + lower-case currency code');
 eq(C.fmtMoney(99,'ngn'),'₦99.00','lower-case NGN recognised');
 eq(C.computeTotals({items:[null,{name:'A',qty:Infinity,price:100},{name:'B',qty:1,price:Infinity}]}).total,0,'non-finite qty/price and null item safe');
+// numbering is per-prefix series (26 Dec 2026): QUO-0099 must not push INV to 0100
+eq(C.nextNumber('INV',['QUO-0099']),'INV-0001','other series ignored');
+eq(C.nextNumber('QUO',['INV-0099','QUO-0003']),'QUO-0004','own series counted');
+eq(C.nextNumber('INV',['inv-0007','INV-0002']),'INV-0008','lower-case prefix counted');
+eq(C.nextNumber('INV',[]),'INV-0001','empty series starts at 1');
 console.log(n+' tests, '+f+' failures'); process.exit(f?1:0);

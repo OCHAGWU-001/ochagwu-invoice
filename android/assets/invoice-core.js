@@ -52,11 +52,15 @@
     return 'Unpaid';
   }
   function nextNumber(prefix, existing){
-    var max=0; (existing||[]).forEach(function(n){
-      var m=String(n).match(/(\d+)\s*$/); if(m) max=Math.max(max,parseInt(m[1],10));
+    // Only numbers in this prefix's own series count: QUO-0099 used to push
+    // the next invoice to INV-0100 instead of INV-0001.
+    var p=prefix||'INV', max=0;
+    var re=new RegExp('^'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'-?(\\d+)\\s*$','i');
+    (existing||[]).forEach(function(n){
+      var m=String(n).trim().match(re); if(m) max=Math.max(max,parseInt(m[1],10));
     });
     var num=String(max+1); while(num.length<4) num='0'+num;
-    return (prefix||'INV')+'-'+num;
+    return p+'-'+num;
   }
   function defaultsForMode(mode){
     return mode==='nigeria'
